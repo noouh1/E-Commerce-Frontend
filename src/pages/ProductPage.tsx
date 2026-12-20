@@ -190,6 +190,11 @@ export function ProductPage() {
           <div className="case">
             {related.map((item) => (
               <Link className="tile" key={item.id} to={`/product/${item.id}`}>
+                {item.imageUrl ? (
+                  <span className="tile__media">
+                    <img src={item.imageUrl} alt="" loading="lazy" decoding="async" />
+                  </span>
+                ) : null}
                 <span className="tile__head">
                   <span className="tile__name">{item.name}</span>
                   <span className="tile__meta">
