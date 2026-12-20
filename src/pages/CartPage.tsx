@@ -121,8 +121,8 @@ export function CartPage() {
                 <span className="slip-total__value">{money(cart.total)}</span>
               </div>
               <p className="receipt__hint">
-                Prices and totals come back from the API on every change. The API has no orders
-                endpoint, so there is no checkout step.
+                Keep this slip on your account as long as you like. Vitrine is a demonstration shop,
+                so nothing is charged and nothing ships.
               </p>
               <Link className="btn btn--secondary btn--block" to="/" style={{ marginTop: 16 }}>
                 Keep browsing

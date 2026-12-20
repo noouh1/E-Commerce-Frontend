@@ -79,14 +79,9 @@ export function Home() {
             </div>
             <div>
               <p className="lead">
-                Desk objects listed from the E-Commerce API. Prices, stock and carts are read from the
-                server, never from mock data.
+                A small shop for the desk: things that earn their place and stay longer than the
+                season that sold them.
               </p>
-              <div className="actions">
-                <Link className="btn btn--primary" to={session ? '/cart' : '/signin'}>
-                  {session ? 'Open your cart' : 'Sign in to buy'}
-                </Link>
-              </div>
             </div>
           </div>
 
@@ -200,8 +195,15 @@ export function Home() {
                         <span className="lot-price">{money(shown.price)}</span>
                       </div>
                       <p className="lot-plate__note">
-                        {shown.description ?? 'No description in the API for this product.'}
+                        {shown.description ?? 'Ask at the counter for the full description.'}
                       </p>
+                      <Link
+                        className="btn btn--primary btn--block"
+                        to={session ? '/cart' : '/signin'}
+                        style={{ marginTop: 4 }}
+                      >
+                        {session ? 'Open your slip' : 'Sign in to buy'}
+                      </Link>
                     </aside>
                   ) : null}
                 </div>
@@ -213,68 +215,40 @@ export function Home() {
 
       <section className="tagline">
         <div className="container">
-          <TaglineReveal text="Every price, every cart line and every total on this page is read back from the server." />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <h2 className="display-2">Under the shelf</h2>
-            <p className="note">What this storefront is talking to</p>
-          </div>
-          <dl className="spec-rows">
-            <div className="spec-row">
-              <dt>API</dt>
-              <dd>ASP.NET Core 8, four layers, MediatR commands and queries.</dd>
-            </div>
-            <div className="spec-row">
-              <dt>Sign in</dt>
-              <dd>JWT bearer tokens, issued at login and sent with every cart call.</dd>
-            </div>
-            <div className="spec-row">
-              <dt>Validation</dt>
-              <dd>FluentValidation runs in a pipeline behaviour before each handler.</dd>
-            </div>
-            <div className="spec-row">
-              <dt>Data</dt>
-              <dd>EF Core on SQL Server, with each cart owned by its user id.</dd>
-            </div>
-          </dl>
+          <TaglineReveal text="Chosen for the desk, not for the season. When a lot sells out, it leaves the shelf." />
         </div>
       </section>
 
       <section className="section section--last">
         <div className="container">
           <div className="section-head">
-            <h2 className="display-2">How the cart works</h2>
+            <h2 className="display-2">How to buy</h2>
           </div>
           <div className="steps">
             <div className="step">
               <span className="step__number">01</span>
               <div>
-                <h3>Browse the shelf</h3>
-                <p>Products and categories arrive from the API, with live price and stock.</p>
+                <h3>Choose a lot</h3>
+                <p>Every piece is listed with its price and how many are on the shelf.</p>
               </div>
             </div>
             <div className="step">
               <span className="step__number">02</span>
               <div>
-                <h3>Add what you want</h3>
-                <p>Each add posts the product and quantity to the cart endpoints on the API.</p>
+                <h3>Put it in your slip</h3>
+                <p>Set the quantity, change your mind as often as you like, and the total follows.</p>
               </div>
             </div>
             <div className="step">
               <span className="step__number">03</span>
               <div>
                 <h3>Sign in to keep it</h3>
-                <p>Your cart belongs to your account, so it is still there the next time you sign in.</p>
+                <p>Your slip is kept with your account, so it is still there when you come back.</p>
               </div>
             </div>
           </div>
-          <p className="note" style={{ marginTop: 24, maxWidth: '62ch' }}>
-            There is no checkout here: the API has no orders or payments endpoints, so this storefront
-            stops at the cart rather than faking one.
+          <p className="note" style={{ marginTop: 24, maxWidth: '58ch' }}>
+            Vitrine is a demonstration shop: the shelf and the slip are real, and no payment is taken.
           </p>
         </div>
       </section>

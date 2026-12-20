@@ -1281,7 +1281,7 @@
   background: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-well);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   position: relative;
