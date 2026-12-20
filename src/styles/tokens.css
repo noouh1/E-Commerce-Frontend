@@ -1,0 +1,126 @@
+/* Vitrine - design tokens.
+   Palette, type and radii follow the Instinct design system (sand ground, white surface,
+   one ink, teal for what is known or chosen, red for problems). Every colour and font in
+   app.css resolves through a token declared here. */
+
+@font-face {
+  font-family: "Aime";
+  src: url("/fonts/aime-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Melange";
+  src: url("/fonts/melange-grotesk-350.woff2") format("woff2");
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Melange";
+  src: url("/fonts/melange-grotesk-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Melange";
+  src: url("/fonts/melange-grotesk-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ground: #f6f2ef;
+  --surface: #ffffff;
+  --surface-sunk: #f6f2ef;
+  --ink: #4d3533;
+  --ink-strong: #251f21;
+  --ink-2: rgba(77, 53, 51, 0.7);
+  --ink-3: rgba(77, 53, 51, 0.5);
+  --ink-4: rgba(77, 53, 51, 0.2);
+  --ink-dim: rgba(77, 53, 51, 0.32);
+  --hairline: rgba(77, 53, 51, 0.1);
+  --hairline-strong: rgba(77, 53, 51, 0.18);
+  --teal: #73a89a;
+  --teal-wash: rgba(115, 168, 154, 0.12);
+  --red: #ed313e;
+  --red-wash: rgba(237, 49, 62, 0.08);
+  --scrim: rgba(37, 31, 33, 0.45);
+  --on-ink: #fdfcfb;
+  --shadow-card: 0 1px 2px rgba(77, 53, 51, 0.05);
+  --shadow-lift: 0 2px 5px rgba(77, 53, 51, 0.075), 0 9px 10px rgba(77, 53, 51, 0.064);
+  --shadow-modal: 0 11px 24px rgba(77, 53, 51, 0.13), 0 44px 45px rgba(77, 53, 51, 0.11);
+  --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--teal);
+
+  --font-display: "Aime", Georgia, serif;
+  --font-text: "Melange", -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --radius-control: 4px;
+  --radius-well: 12px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  --step-1: 12px;
+  --step-2: 14px;
+  --step-3: 16px;
+  --step-4: 18px;
+  --step-5: 21px;
+  --step-6: 26px;
+  --step-7: 34px;
+  --step-8: 44px;
+  --step-9: 60px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --control: 44px;
+  --container: 1120px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-weight: 350;
+  font-size: var(--step-3);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
