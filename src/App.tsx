@@ -7,7 +7,9 @@ import { SiteFooter } from './components/SiteFooter';
 import { Home } from './pages/Home';
 import { ProductPage } from './pages/ProductPage';
 import { CartPage } from './pages/CartPage';
-import { SignInPage } from './pages/SignInPage';
+import { SignInPage, SignUpPage } from './pages/SignInPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { OrderPage } from './pages/OrderPage';
 import { NotFound } from './pages/NotFound';
 
 function ScrollToTop() {
@@ -34,6 +36,9 @@ export function App() {
               <Route path="/product/:id" element={<ProductPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/signin" element={<SignInPage />} />
+              <Route path="/signup" element={<SignUpPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/order/:id" element={<OrderPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>

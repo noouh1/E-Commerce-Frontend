@@ -8,6 +8,7 @@ import { QuantityStepper } from '../components/QuantityStepper';
 export function CartPage() {
   const { session } = useAuth();
   const { cart, loading, busy, error, itemCount, setQuantity, remove, refresh } = useCart();
+  const lotCount = cart?.items.length ?? 0;
 
   if (!isConfigured) {
     return (
@@ -41,7 +42,9 @@ export function CartPage() {
         <h1>Your case</h1>
         <p className="tile__meta">
           {session.name ? `${session.name}, ` : ''}
-          {cart ? `${cart.items.length} ${cart.items.length === 1 ? 'lot' : 'lots'}` : 'loading'}
+          {cart
+            ? `${lotCount} ${lotCount === 1 ? 'lot' : 'lots'}, ${itemCount} ${itemCount === 1 ? 'unit' : 'units'}`
+            : 'loading'}
         </p>
       </div>
 
@@ -113,17 +116,20 @@ export function CartPage() {
 
           <div className="total">
             <span className="total__label">
-              {itemCount} {itemCount === 1 ? 'lot' : 'lots'} packed
+              {lotCount} {lotCount === 1 ? 'lot' : 'lots'}, {itemCount} {itemCount === 1 ? 'unit' : 'units'}
             </span>
             <span className="total__figure">{money(cart.total)}</span>
-            <span className="total__label">Total</span>
+            <span className="total__label">Total, as the API counts it</span>
+            <Link className="btn" to="/checkout">
+              Review the case
+            </Link>
+            <Link className="total__link" to="/">
+              Keep browsing
+            </Link>
             <p className="total__note">
               Kept with your account as long as you like. Vitrine is a demonstration shop, so nothing
               is charged and nothing ships.
             </p>
-            <Link className="btn" to="/">
-              Keep browsing
-            </Link>
           </div>
         </div>
       ) : null}

@@ -31,6 +31,23 @@ export type Cart = {
   total: number;
 };
 
+export type OrderItem = {
+  id: string;
+  productId: string;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+};
+
+export type Order = {
+  id: string;
+  userId: string;
+  items: OrderItem[];
+  total: number;
+  createdAt: string;
+};
+
 export type AuthResponse = {
   token: string;
   userId: string;
@@ -187,6 +204,20 @@ export async function updateCartItem(token: string, itemId: string, quantity: nu
     token,
     body: { quantity },
   });
+  return envelope.data;
+}
+
+export async function placeOrder(token: string, cartId: string): Promise<Order> {
+  const envelope = await request<Envelope<Order>>('/Api/V1/Orders', {
+    method: 'POST',
+    token,
+    body: { cartId },
+  });
+  return envelope.data;
+}
+
+export async function getOrder(token: string, orderId: string): Promise<Order> {
+  const envelope = await request<Envelope<Order>>(`/Api/V1/Orders/${orderId}`, { token });
   return envelope.data;
 }
 

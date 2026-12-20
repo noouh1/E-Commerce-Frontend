@@ -5,12 +5,13 @@ import { useAuth } from '../lib/auth';
 
 type Mode = 'login' | 'register';
 
-export function SignInPage() {
+/* One card, two addresses: /signin and /signup are the same form with the mode
+   fixed by the route, so the shop never asks for the same thing twice. */
+function AuthPage({ mode }: { mode: Mode }) {
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = params.get('next') ?? '/cart';
-  const [mode, setMode] = useState<Mode>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -46,35 +47,20 @@ export function SignInPage() {
     }
   }
 
+  const other = mode === 'login' ? '/signup' : '/signin';
+  const nextQuery = next === '/cart' ? '' : `?next=${encodeURIComponent(next)}`;
+
   return (
     <section className="container auth">
       <div className="auth__card">
         <h1>{mode === 'login' ? 'Sign in' : 'Create an account'}</h1>
-        <div className="tabs" role="tablist" aria-label="Sign in or register">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'login'}
-            onClick={() => {
-              setMode('login');
-              setError('');
-              setFieldErrors({});
-            }}
-          >
+        <div className="tabs" aria-label="Sign in or create an account">
+          <Link to={`/signin${nextQuery}`} aria-current={mode === 'login' ? 'page' : undefined}>
             Sign in
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'register'}
-            onClick={() => {
-              setMode('register');
-              setError('');
-              setFieldErrors({});
-            }}
-          >
+          </Link>
+          <Link to={`/signup${nextQuery}`} aria-current={mode === 'register' ? 'page' : undefined}>
             Create account
-          </button>
+          </Link>
         </div>
 
         <form onSubmit={handleSubmit} noValidate style={{ display: 'grid', gap: 16 }}>
@@ -130,10 +116,22 @@ export function SignInPage() {
         </form>
 
         <p className="summary__hint">
-          The API returns a JWT on success. This site keeps it in this browser and sends it as a
-          <Link className="link" to="/">Back to the list</Link>
+          The API returns a JWT on success. This site keeps it in this browser and sends it as a bearer
+          token on every cart call. {mode === 'login' ? 'No account yet? ' : 'Already have one? '}
+          <Link className="link" to={`${other}${nextQuery}`}>
+            {mode === 'login' ? 'Create one' : 'Sign in'}
+          </Link>
+          .
         </p>
       </div>
     </section>
   );
+}
+
+export function SignInPage() {
+  return <AuthPage mode="login" />;
+}
+
+export function SignUpPage() {
+  return <AuthPage mode="register" />;
 }
