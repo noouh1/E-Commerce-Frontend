@@ -3,7 +3,6 @@ import { isConfigured } from '../lib/api';
 import { money } from '../lib/format';
 import { useAuth } from '../lib/auth';
 import { useCart } from '../lib/cart';
-import { ProductArt } from '../components/ProductArt';
 import { QuantityStepper } from '../components/QuantityStepper';
 
 export function CartPage() {
@@ -22,14 +21,14 @@ export function CartPage() {
   if (!session) {
     return (
       <section className="container cart-page">
-        <h1 className="display-2" style={{ marginBottom: 16 }}>
-          Your cart
-        </h1>
+        <div className="section-head">
+          <h1 className="display-2">Your cart</h1>
+        </div>
         <div className="empty">
           <h3>Sign in to see your cart</h3>
           <p>
-            Carts belong to an account on the API, so you need a token before anything can be added
-            or read back.
+            Carts belong to an account on the API, so you need a token before anything can be added or
+            read back.
           </p>
           <Link className="btn btn--primary" to="/signin?next=%2Fcart">
             Sign in or create an account
@@ -59,9 +58,9 @@ export function CartPage() {
       ) : null}
 
       {loading && !cart ? (
-        <div className="cart-list" aria-busy="true">
-          <div className="skeleton" style={{ height: 120 }} aria-hidden="true" />
-          <div className="skeleton" style={{ height: 120 }} aria-hidden="true" />
+        <div className="order-pad" aria-busy="true">
+          <div className="skeleton skeleton-row" aria-hidden="true" />
+          <div className="skeleton skeleton-row" aria-hidden="true" />
         </div>
       ) : null}
 
@@ -77,19 +76,15 @@ export function CartPage() {
 
       {cart && cart.items.length > 0 ? (
         <div className="cart-layout">
-          <div className="cart-list">
+          <div className="order-pad">
             {cart.items.map((item) => (
-              <div className="cart-line" key={item.id}>
-                <ProductArt name={item.productName} />
-                <div className="cart-line__body">
-                  <div className="cart-line__head">
-                    <Link className="cart-line__name" to={`/product/${item.productId}`}>
-                      {item.productName}
-                    </Link>
-                    <span className="cart-line__total">{money(item.totalPrice)}</span>
-                  </div>
-                  <span className="cart-line__unit">{money(item.unitPrice)} each</span>
-                  <div className="cart-line__controls" style={{ marginTop: 8 }}>
+              <div className="order-line" key={item.id}>
+                <div>
+                  <Link className="order-line__name" to={`/product/${item.productId}`}>
+                    {item.productName}
+                  </Link>
+                  <span className="order-line__unit">{money(item.unitPrice)} each</span>
+                  <div className="order-line__controls">
                     <QuantityStepper
                       value={item.quantity}
                       max={99}
@@ -107,30 +102,32 @@ export function CartPage() {
                     </button>
                   </div>
                 </div>
+                <span className="order-line__total">{money(item.totalPrice)}</span>
               </div>
             ))}
           </div>
 
-          <aside className="summary">
-            <h2>Summary</h2>
-            <div className="summary__row">
-              <span>
-                {itemCount} {itemCount === 1 ? 'item' : 'items'}
-              </span>
-              <span>{money(cart.total)}</span>
+          <div className="receipt-wrap">
+            <div className="receipt">
+              <div className="receipt__row">
+                <span>
+                  {itemCount} {itemCount === 1 ? 'item' : 'items'}
+                </span>
+                <span>{money(cart.total)}</span>
+              </div>
+              <div className="receipt__total">
+                <span>Total</span>
+                <span className="price">{money(cart.total)}</span>
+              </div>
+              <p className="receipt__hint">
+                Prices and totals come back from the API on every change. The API has no orders
+                endpoint, so there is no checkout step.
+              </p>
+              <Link className="btn btn--secondary btn--block" to="/" style={{ marginTop: 16 }}>
+                Keep browsing
+              </Link>
             </div>
-            <div className="summary__row summary__row--total">
-              <span>Total</span>
-              <span className="price">{money(cart.total)}</span>
-            </div>
-            <p className="summary__hint">
-              Prices and totals come back from the API on every change. The API has no orders
-              endpoint, so there is no checkout step.
-            </p>
-            <Link className="btn btn--secondary btn--block" to="/">
-              Keep browsing
-            </Link>
-          </aside>
+          </div>
         </div>
       ) : null}
     </section>

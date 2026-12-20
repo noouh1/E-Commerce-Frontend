@@ -4,8 +4,7 @@ import { getProduct, isConfigured, listCategories, listProducts, type Product } 
 import { money } from '../lib/format';
 import { useAuth } from '../lib/auth';
 import { useCart } from '../lib/cart';
-import { ProductArt } from '../components/ProductArt';
-import { ProductCard } from '../components/ProductCard';
+import { Glyph } from '../components/ProductArt';
 import { QuantityStepper } from '../components/QuantityStepper';
 
 type Status = 'loading' | 'ready' | 'error';
@@ -36,7 +35,7 @@ export function ProductPage() {
         setCategoryName(categories.find((category) => category.id === found.categoryId)?.name ?? '');
         setStatus('ready');
         setError('');
-        listProducts({ categoryId: found.categoryId, pageSize: 4 })
+        listProducts({ categoryId: found.categoryId, pageSize: 6 })
           .then((page) => {
             if (cancelled) return;
             setRelated(page.items.filter((item) => item.id !== found.id).slice(0, 3));
@@ -83,11 +82,11 @@ export function ProductPage() {
   if (status === 'loading') {
     return (
       <section className="container product-page" aria-busy="true">
-        <div className="product-detail">
-          <div className="skeleton" style={{ aspectRatio: '1 / 1', borderRadius: 20 }} aria-hidden="true" />
+        <div className="spec-sheet">
+          <div className="skeleton" style={{ aspectRatio: '1 / 1' }} aria-hidden="true" />
           <div style={{ display: 'grid', gap: 16 }}>
-            <div className="skeleton" style={{ height: 40, width: '70%' }} aria-hidden="true" />
-            <div className="skeleton" style={{ height: 28, width: '35%' }} aria-hidden="true" />
+            <div className="skeleton" style={{ height: 44, width: '70%' }} aria-hidden="true" />
+            <div className="skeleton" style={{ height: 30, width: '35%' }} aria-hidden="true" />
             <div className="skeleton" style={{ height: 96 }} aria-hidden="true" />
           </div>
         </div>
@@ -115,22 +114,38 @@ export function ProductPage() {
       <Link className="back-link" to="/">
         &larr; Back to the shelf
       </Link>
-      <div className="product-detail">
-        <ProductArt name={product.name} page caption />
+
+      <div className="spec-sheet">
+        <div className="spec-sheet__plate">
+          <Glyph name={product.name} />
+          <span className="spec-sheet__caption">Illustration</span>
+        </div>
+
         <div>
-          <h1 className="product-detail__title">{product.name}</h1>
-          <p className="product-detail__price">{money(product.price)}</p>
-          <p className="product-detail__desc">{product.description ?? 'No description in the API for this product.'}</p>
-          <dl className="fact-grid fact-grid--pair" style={{ marginBottom: 24 }}>
-            <div className="fact">
+          <h1 className="product-title">{product.name}</h1>
+          <p className="product-price">{money(product.price)}</p>
+          <p className="product-desc">
+            {product.description ?? 'No description in the API for this product.'}
+          </p>
+
+          <dl className="spec-rows">
+            <div className="spec-row">
               <dt>Category</dt>
               <dd>{categoryName || 'Uncategorised'}</dd>
             </div>
-            <div className="fact">
+            <div className="spec-row">
               <dt>Stock</dt>
-              <dd className={outOfStock ? 'stock stock--out' : product.stockQuantity < 10 ? 'stock stock--low' : 'stock'}>
+              <dd
+                className={
+                  outOfStock ? 'stock stock--out' : product.stockQuantity < 10 ? 'stock stock--low' : 'stock'
+                }
+              >
                 {outOfStock ? 'Out of stock' : `${product.stockQuantity} in stock`}
               </dd>
+            </div>
+            <div className="spec-row">
+              <dt>Sold by</dt>
+              <dd>Vitrine, on the E-Commerce API</dd>
             </div>
           </dl>
 
@@ -141,12 +156,7 @@ export function ProductPage() {
               onChange={setQuantity}
               disabled={outOfStock}
             />
-            <button
-              className="btn btn--primary"
-              type="button"
-              onClick={handleAdd}
-              disabled={outOfStock || adding}
-            >
+            <button className="btn btn--primary" type="button" onClick={handleAdd} disabled={outOfStock || adding}>
               {outOfStock ? 'Out of stock' : adding ? 'Adding' : session ? 'Add to cart' : 'Sign in to add'}
             </button>
           </div>
@@ -166,7 +176,7 @@ export function ProductPage() {
             </div>
           ) : null}
 
-          <p className="note" style={{ marginTop: 20, maxWidth: '46ch' }}>
+          <p className="note" style={{ marginTop: 20, maxWidth: '44ch' }}>
             The API has no product photos, so this is a drawn illustration. There is no checkout: the
             cart is the end of the flow.
           </p>
@@ -176,13 +186,23 @@ export function ProductPage() {
       {related.length > 0 ? (
         <section style={{ marginTop: 'var(--space-8)' }}>
           <div className="section-head">
-            <h2 className="display-2" style={{ fontSize: 'var(--step-6)' }}>
-              More in {categoryName || 'this category'}
-            </h2>
+            <h2 className="display-2">More in {categoryName || 'this category'}</h2>
           </div>
-          <div className="product-grid">
-            {related.map((item) => (
-              <ProductCard key={item.id} product={item} categoryName={categoryName} />
+          <div className="index">
+            {related.map((item, index) => (
+              <Link className="index__row" key={item.id} to={`/product/${item.id}`}>
+                <span className="index__num">{String(index + 1).padStart(2, '0')}</span>
+                <span className="index__thumb" aria-hidden="true">
+                  <Glyph name={item.name} label="" />
+                </span>
+                <span>
+                  <span className="index__name">{item.name}</span>
+                  <span className="index__meta">
+                    {item.stockQuantity > 0 ? `${item.stockQuantity} in stock` : 'out of stock'}
+                  </span>
+                </span>
+                <span className="index__price">{money(item.price)}</span>
+              </Link>
             ))}
           </div>
         </section>

@@ -61,30 +61,19 @@ function Marks({ glyph }: { glyph: Glyph }) {
   }
 }
 
-export function ProductArt({
-  name,
-  page = false,
-  caption = false,
-}: {
-  name: string;
-  page?: boolean;
-  caption?: boolean;
-}) {
+export function Glyph({ name, label }: { name: string; label?: string }) {
   return (
-    <div className={page ? 'art-well art-well--page' : 'art-well'}>
-      <svg
-        viewBox="0 0 64 64"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        role="img"
-        aria-label={`Line illustration of ${name}`}
-      >
-        <Marks glyph={glyphFor(name)} />
-      </svg>
-      {caption ? <span className="art-caption">Illustration</span> : null}
-    </div>
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role="img"
+      aria-label={label ?? `Line illustration of ${name}`}
+    >
+      <Marks glyph={glyphFor(name)} />
+    </svg>
   );
 }

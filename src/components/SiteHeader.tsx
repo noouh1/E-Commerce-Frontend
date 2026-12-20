@@ -22,13 +22,13 @@ export function SiteHeader() {
           <Link to="/cart" aria-current={onCart ? 'page' : undefined}>
             Cart
             {itemCount > 0 ? (
-              <span className="count-pill" aria-label={`${itemCount} items in cart`}>
+              <span className="count" aria-label={`${itemCount} items in cart`}>
                 {itemCount}
               </span>
             ) : null}
           </Link>
           {session ? (
-            <button className="btn btn--ghost btn--small" type="button" onClick={signOut}>
+            <button type="button" onClick={signOut}>
               Sign out
             </button>
           ) : (
