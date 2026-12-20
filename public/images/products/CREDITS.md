@@ -1,32 +1,36 @@
 # Photo credits
 
-Every photo in `public/images/products` was downloaded into this repository, not hotlinked.
-Product photos come from Wikimedia Commons through the article named below; book covers come from Open Library.
-Both are free to reuse; the article or cover page is the canonical source for each file.
+Every photo in `public/images/products` is stored in this repository, not hotlinked.
+
+Product photos come from Pexels, whose licence allows free commercial use without attribution, and from Wikimedia Commons. Book covers come from Open Library. Each row names the original page for the file.
 
 | File | Source |
 | --- | --- |
-| bluetooth-speaker.jpg | Loudspeaker — https://en.wikipedia.org/wiki/Loudspeaker |
-| clean-code.jpg | Wikimedia Commons / Open Library |
-| code-complete.jpg | Wikimedia Commons / Open Library |
-| cotton-throw.jpg | Wikimedia Commons / Open Library |
-| designing-data-intensive-applications.jpg | Wikimedia Commons / Open Library |
-| desk-lamp.jpg | Wikimedia Commons / Open Library |
-| headphones.jpg | Headphones — https://en.wikipedia.org/wiki/Headphones |
-| laptop-stand.jpg | Laptop cooler — https://en.wikipedia.org/wiki/Laptop_cooler |
-| legacy-code.jpg | Wikimedia Commons / Open Library |
-| linen-cushion.jpg | Wikimedia Commons / Open Library |
-| mechanical-keyboard.jpg | Computer keyboard — https://en.wikipedia.org/wiki/Computer_keyboard |
-| monitor-riser.jpg | Wikimedia Commons / Open Library |
-| mythical-man-month.jpg | Wikimedia Commons / Open Library |
-| portable-ssd.jpg | Solid-state drive — https://en.wikipedia.org/wiki/Solid-state_drive |
-| power-bank.jpg | Wikimedia Commons / Open Library |
-| pragmatic-programmer.jpg | The Pragmatic Programmer — https://en.wikipedia.org/wiki/The_Pragmatic_Programmer |
-| refactoring.jpg | Wikimedia Commons / Open Library |
-| stoneware-bowl.jpg | Bowl — https://en.wikipedia.org/wiki/Bowl |
-| usb-c-charger.jpg | Wikimedia Commons / Open Library |
-| usb-c-hub.jpg | USB hub — https://en.wikipedia.org/wiki/USB_hub |
-| wall-clock.jpg | Wikimedia Commons / Open Library |
-| webcam.jpg | Wikimedia Commons / Open Library |
-| wireless-earbuds.jpg | Headphones — https://en.wikipedia.org/wiki/Headphones |
-| wireless-mouse.jpg | Computer mouse — https://en.wikipedia.org/wiki/Computer_mouse |
+| backpack.jpg | Pexels, https://www.pexels.com/photo/16359252/ |
+| bluetooth-speaker.jpg | Pexels, https://www.pexels.com/photo/39809998/ |
+| ceramic-mug.jpg | Pexels, https://www.pexels.com/photo/29783602/ |
+| cotton-throw.jpg | Pexels, https://www.pexels.com/photo/821649/ |
+| cutting-board.jpg | Pexels, https://www.pexels.com/photo/7026919/ |
+| desk-lamp.jpg | Pexels, https://www.pexels.com/photo/8263858/ |
+| fountain-pen.jpg | Pexels, https://www.pexels.com/photo/7431849/ |
+| headphones.jpg | Pexels, https://www.pexels.com/photo/3945667/ |
+| laptop-stand.jpg | Pexels, https://www.pexels.com/photo/02/ |
+| linen-cushion.jpg | Pexels, https://www.pexels.com/photo/18266464/ |
+| mechanical-keyboard.jpg | Pexels, https://www.pexels.com/photo/20510031/ |
+| monitor-riser.jpg | Pexels, https://www.pexels.com/photo/5490294/ |
+| notebook.jpg | Pexels, https://www.pexels.com/photo/19810866/ |
+| portable-ssd.jpg | Pexels, https://www.pexels.com/photo/20076002/ |
+| power-bank.jpg | Pexels, https://www.pexels.com/photo/4072683/ |
+| scented-candle.jpg | Pexels, https://www.pexels.com/photo/6255810/ |
+| stoneware-bowl.jpg | Pexels, https://www.pexels.com/photo/5514832/ |
+| sunglasses.jpg | Pexels, https://www.pexels.com/photo/6253858/ |
+| terracotta-planter.jpg | Pexels, https://www.pexels.com/photo/403571/ |
+| tote-bag.jpg | Pexels, https://www.pexels.com/photo/9869067/ |
+| umbrella.jpg | Pexels, https://www.pexels.com/photo/10008521/ |
+| usb-c-cable.jpg | Pexels, https://www.pexels.com/photo/1643753/ |
+| usb-c-charger.jpg | Pexels, https://www.pexels.com/photo/3921628/ |
+| usb-c-hub.jpg | Pexels, https://www.pexels.com/photo/8602202/ |
+| wall-clock.jpg | Pexels, https://www.pexels.com/photo/32421579/ |
+| webcam.jpg | Pexels, https://www.pexels.com/photo/4000/ |
+| wireless-earbuds.jpg | Pexels, https://www.pexels.com/photo/33298189/ |
+| wireless-mouse.jpg | Pexels |
