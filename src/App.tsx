@@ -23,7 +23,7 @@ export function App() {
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
-          <a className="skip-link" href="#main">
+          <a className="skip" href="#main">
             Skip to content
           </a>
           <ScrollToTop />

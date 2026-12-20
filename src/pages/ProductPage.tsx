@@ -38,14 +38,22 @@ export function ProductPage() {
         listProducts({ categoryId: found.categoryId, pageSize: 6 })
           .then((page) => {
             if (cancelled) return;
-            setRelated(page.items.filter((item) => item.id !== found.id).slice(0, 3));
+            const sameCategory = page.items.filter((item) => item.id !== found.id);
+            if (sameCategory.length >= 2) {
+              setRelated(sameCategory.slice(0, 3));
+              return;
+            }
+            return listProducts({ pageSize: 8 }).then((all) => {
+              if (cancelled) return;
+              setRelated(all.items.filter((item) => item.id !== found.id).slice(0, 3));
+            });
           })
           .catch(() => setRelated([]));
       })
       .catch((caught: unknown) => {
         if (cancelled) return;
         setStatus('error');
-        setError(caught instanceof Error ? caught.message : 'The API did not answer.');
+        setError(caught instanceof Error ? caught.message : 'The shop did not answer.');
       });
     return () => {
       cancelled = true;
@@ -74,21 +82,17 @@ export function ProductPage() {
     return (
       <section className="container setup">
         <h1>This build has no API address yet.</h1>
-        <p>Set VITE_API_URL to the E-Commerce API&rsquo;s base URL and rebuild to see products.</p>
+        <p>Set VITE_API_URL to the E-Commerce API&rsquo;s base URL and rebuild to see the case.</p>
       </section>
     );
   }
 
   if (status === 'loading') {
     return (
-      <section className="container product-page" aria-busy="true">
-        <div className="spec-sheet">
-          <div className="skeleton" style={{ aspectRatio: '1 / 1' }} aria-hidden="true" />
-          <div style={{ display: 'grid', gap: 16 }}>
-            <div className="skeleton" style={{ height: 44, width: '70%' }} aria-hidden="true" />
-            <div className="skeleton" style={{ height: 30, width: '35%' }} aria-hidden="true" />
-            <div className="skeleton" style={{ height: 96 }} aria-hidden="true" />
-          </div>
+      <section className="container lot" aria-busy="true">
+        <div className="offer">
+          <div className="skeleton" style={{ minHeight: 420 }} aria-hidden="true" />
+          <div className="skeleton" style={{ minHeight: 320 }} aria-hidden="true" />
         </div>
       </section>
     );
@@ -96,12 +100,12 @@ export function ProductPage() {
 
   if (status === 'error' || !product) {
     return (
-      <section className="container product-page">
-        <Link className="back-link" to="/">
-          &larr; Back to the list
+      <section className="container lot">
+        <Link className="pill back" to="/">
+          The case
         </Link>
         <div className="notice notice--error" role="alert">
-          <strong>This product did not load.</strong> {error}
+          This lot did not open. {error}
         </div>
       </section>
     );
@@ -110,108 +114,91 @@ export function ProductPage() {
   const outOfStock = product.stockQuantity <= 0;
 
   return (
-    <section className="container product-page">
-      <Link className="back-link" to="/">
-        &larr; Back to the list
+    <section className="container lot">
+      <Link className="pill back" to="/">
+        The case
       </Link>
 
-      <div className="spec-sheet">
-        <div className="spec-sheet__plate">
-          <Glyph name={product.name} />
-          <span className="spec-sheet__caption">Illustration</span>
+      <div className="offer">
+        <div className="plate">
+          <span className="tile__meta">Lot {product.id.slice(0, 4).toUpperCase()}</span>
+          <h1 className="plate__name">{product.name}</h1>
+          <span className="plate__mark">
+            <Glyph name={product.name} />
+          </span>
         </div>
 
-        <div>
-          <p className="note" style={{ marginBottom: 8 }}>
-            {categoryName || 'Uncategorised'} · lot {product.id.slice(0, 4).toUpperCase()}
+        <div className="buy">
+          <span className="tile__meta">{categoryName || 'Uncategorised'}</span>
+          <p className="buy__line">
+            {product.description ?? 'No description in the shop for this lot yet.'}
           </p>
-          <h1 className="product-title">{product.name}</h1>
-          <p className="product-desc">
-            {product.description ?? 'No description in the API for this product.'}
-          </p>
-
-          <div className="buy-box">
-            <p className="buy-box__price">{money(product.price)}</p>
-            <div className="buy-box__row">
-              <QuantityStepper
-                value={quantity}
-                max={Math.max(1, Math.min(product.stockQuantity, 20))}
-                onChange={setQuantity}
-                disabled={outOfStock}
-              />
-              <button
-                className="btn btn--primary"
-                type="button"
-                onClick={handleAdd}
-                disabled={outOfStock || adding}
-              >
-                {outOfStock ? 'Out of stock' : adding ? 'Adding' : session ? 'Add to cart' : 'Sign in to buy'}
-              </button>
-            </div>
-            <p className="buy-box__note">
-              {outOfStock ? 'This lot is out of stock.' : 'In stock, ships from Cairo.'}
-            </p>
+          <p className="buy__price">{money(product.price)}</p>
+          <div className="buy__row">
+            <QuantityStepper
+              value={quantity}
+              max={Math.max(1, Math.min(product.stockQuantity, 20))}
+              onChange={setQuantity}
+              disabled={outOfStock}
+            />
+            <button className="btn" type="button" onClick={handleAdd} disabled={outOfStock || adding}>
+              {outOfStock ? 'Out of stock' : adding ? 'Adding' : session ? 'Add to case' : 'Sign in to buy'}
+            </button>
           </div>
-
-          <dl className="spec-rows">
-            <div className="spec-row">
-              <dt>Category</dt>
-              <dd>{categoryName || 'Uncategorised'}</dd>
-            </div>
-            <div className="spec-row">
-              <dt>Stock</dt>
-              <dd
-                className={
-                  outOfStock ? 'stock stock--out' : product.stockQuantity < 10 ? 'stock stock--low' : 'stock'
-                }
-              >
-                {outOfStock ? 'Out of stock' : `${product.stockQuantity}`}
-              </dd>
-            </div>
-            <div className="spec-row">
-              <dt>Sold by</dt>
-              <dd>Vitrine, by email</dd>
-            </div>
-          </dl>
+          <span className="tile__meta">
+            {outOfStock ? 'This lot is out of stock.' : 'In stock, posted from Cairo.'}
+          </span>
 
           {added ? (
-            <div className="notice notice--teal" role="status">
-              Added to your cart.{' '}
+            <div className="notice" role="status">
+              In the case.{' '}
               <Link className="link" to="/cart">
-                View cart
+                Open the case
               </Link>
             </div>
           ) : null}
 
           {addError ? (
-            <div className="notice notice--error" role="alert" style={{ marginTop: 12 }}>
+            <div className="notice notice--error" role="alert">
               {addError}
             </div>
           ) : null}
-
-          <p className="note" style={{ marginTop: 20, maxWidth: '44ch' }}>
-            Drawn for this list, since the shop has no photographs of the lots yet. Orders are taken by
-            email, and nothing is charged here.
-          </p>
         </div>
+
+        <dl className="facts">
+          <div>
+            <dt>Category</dt>
+            <dd>{categoryName || 'Uncategorised'}</dd>
+          </div>
+          <div>
+            <dt>In stock</dt>
+            <dd>{outOfStock ? 'None' : product.stockQuantity}</dd>
+          </div>
+          <div>
+            <dt>Sold by</dt>
+            <dd>Vitrine</dd>
+          </div>
+        </dl>
       </div>
 
       {related.length > 0 ? (
-        <section style={{ marginTop: 'var(--space-8)' }}>
-          <div className="section-head">
-            <h2 className="display-2">More in {categoryName || 'this category'}</h2>
-          </div>
-          <div className="lot-rows">
-            {related.map((item, index) => (
-              <Link className="lot-row" key={item.id} to={`/product/${item.id}`}>
-                <span className="lot-num">Lot {String(index + 1).padStart(2, '0')}</span>
-                <span>
-                  <span className="lot-name">{item.name}</span>
-                  <span className="lot-meta">
+        <section className="related">
+          <h2>More from the case</h2>
+          <div className="case">
+            {related.map((item) => (
+              <Link className="tile" key={item.id} to={`/product/${item.id}`}>
+                <span className="tile__head">
+                  <span className="tile__name">{item.name}</span>
+                  <span className="tile__meta">
                     {item.stockQuantity > 0 ? `${item.stockQuantity} in stock` : 'out of stock'}
                   </span>
                 </span>
-                <span className="lot-price">{money(item.price)}</span>
+                <span className="tile__foot">
+                  <span className="tile__price">{money(item.price)}</span>
+                  <span className="tile__mark">
+                    <Glyph name={item.name} label="" />
+                  </span>
+                </span>
               </Link>
             ))}
           </div>

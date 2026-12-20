@@ -47,8 +47,8 @@ export function SignInPage() {
   }
 
   return (
-    <section className="container auth-page">
-      <div className="auth-card">
+    <section className="container auth">
+      <div className="auth__card">
         <h1>{mode === 'login' ? 'Sign in' : 'Create an account'}</h1>
         <div className="tabs" role="tablist" aria-label="Sign in or register">
           <button
@@ -124,7 +124,7 @@ export function SignInPage() {
             </div>
           ) : null}
 
-          <button className="btn btn--primary btn--block" type="submit" disabled={busy}>
+          <button className="btn" style={{ width: '100%' }} type="submit" disabled={busy}>
             {busy ? 'Working' : mode === 'login' ? 'Sign in' : 'Create account and sign in'}
           </button>
         </form>

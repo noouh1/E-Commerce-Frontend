@@ -1,11 +1,9 @@
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="container footer-inner">
-        <p style={{ margin: 0, maxWidth: '58ch' }}>
-          Vitrine, a demonstration shop. React front end, ASP.NET Core 8 API.
-        </p>
-        <div className="footer-links">
+    <footer className="footer">
+      <div className="container footer__inner">
+        <p>Vitrine, a demonstration shop. React front end, ASP.NET Core 8 API.</p>
+        <div className="footer__links">
           <a href="https://github.com/noouh1/E-Commerce-Frontend" target="_blank" rel="noreferrer">
             Frontend source
           </a>

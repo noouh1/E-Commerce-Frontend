@@ -10,34 +10,36 @@ export function SiteHeader() {
   const onSignIn = location.pathname.startsWith('/signin');
 
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <Link className="wordmark" to="/">
-          Vitrine <span>price list, winter 2026</span>
-        </Link>
-        <nav className="nav" aria-label="Main">
-          <Link className="nav__shop" to="/" aria-current={location.pathname === '/' ? 'page' : undefined}>
-            Shop
+    <div className="nav-wrap">
+      <div className="container">
+        <header className="nav">
+          <Link className="wordmark" to="/" aria-label="Vitrine, home">
+            Vitrine<span>.</span>
           </Link>
-          <Link to="/cart" aria-current={onCart ? 'page' : undefined}>
-            Cart
-            {itemCount > 0 ? (
-              <span className="count" aria-label={`${itemCount} items in cart`}>
-                {itemCount}
-              </span>
-            ) : null}
-          </Link>
-          {session ? (
-            <button type="button" onClick={signOut}>
-              Sign out
-            </button>
-          ) : (
-            <Link to="/signin" aria-current={onSignIn ? 'page' : undefined}>
-              Sign in
+          <nav className="nav__links" aria-label="Main">
+            <Link
+              className="nav__link nav__link--shop"
+              to="/"
+              aria-current={location.pathname === '/' ? 'page' : undefined}
+            >
+              The case
             </Link>
-          )}
-        </nav>
+            <Link className="nav__link" to="/cart" aria-current={onCart ? 'page' : undefined}>
+              Case
+              <span className="nav__count">{itemCount}</span>
+            </Link>
+            {session ? (
+              <button className="nav__link" type="button" onClick={signOut}>
+                Sign out
+              </button>
+            ) : (
+              <Link className="nav__link" to="/signin" aria-current={onSignIn ? 'page' : undefined}>
+                Sign in
+              </Link>
+            )}
+          </nav>
+        </header>
       </div>
-    </header>
+    </div>
   );
 }

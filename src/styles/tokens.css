@@ -1,69 +1,97 @@
-/* Vitrine, price-list direction: printed paper, black ink, one blue signal,
-   condensed display caps, mono for every number. No design-system tokens. */
+/* Vitrine. A shop that hands you the case itself: the first screen is the case
+   laid out in labelled compartments, each lot in its own tile, and the cart is
+   the case packed.
+   Structure: hallmark (Bento Grid, layout.md). Type and rhythm: taste-skill
+   (compose.md, craft.md). Finish and refuse list: impeccable (craft-floor.md).
+   Page strategy and states: ai-design-skills (landing-page-design SKILL.md).
+   Palette in OKLCH, one accent, tokens only. */
 
 :root {
-  --paper: #f6f4ef;
-  --ink: #101010;
-  --ink-2: #4a4a45;
-  --grey: #6a6a63;
-  --rule: #101010;
-  --rule-soft: rgba(16, 16, 16, 0.32);
-  --blue: #1b34ff;
-  --red: #c8102e;
+  /* ground */
+  --color-paper: oklch(90% 0.020 76);
+  --color-paper-2: oklch(95.6% 0.012 80);
+  --color-paper-3: oklch(86% 0.022 74);
+  --color-ink: oklch(21% 0.020 55);
+  --color-ink-2: oklch(30% 0.018 58);
+  --color-muted: oklch(45% 0.016 62);
+  --color-rule: oklch(78% 0.016 74);
 
-  --font-display: "Archivo Narrow", "Arial Narrow", Impact, sans-serif;
-  --font-text: "Archivo", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* one signal */
+  --color-accent: oklch(45% 0.075 128);
+  --color-accent-ink: oklch(97% 0.008 80);
+  --color-focus: oklch(42% 0.11 128);
+  --color-error: oklch(48% 0.16 28);
 
-  --container: 1180px;
-  --gutter: 40px;
+  /* faces: one display, one body, no outlier */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
 
-  --step--1: 11px;
-  --step-0: 14px;
-  --step-1: 16px;
-  --step-2: 17px;
-  --step-3: 20px;
-  --step-4: 34px;
-  --step-5: 56px;
-  --step-6: 92px;
+  /* the shared scale: 1.25 from a 16px body */
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-lead: 21px;
+  --text-title: 25px;
+  --text-xl: 31px;
+  --text-2xl: 39px;
+  --text-3xl: 49px;
+  --text-section: 52px;
+  --text-display: 84px;
+  --tracking-display: -0.03em;
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 18px;
-  --space-5: 24px;
-  --space-6: 36px;
-  --space-7: 56px;
-  --space-8: 80px;
+  /* spacing scale, ten steps */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
 
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: none;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
 }
 
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-}
+*::after { box-sizing: border-box; }
 
-html {
-  overflow-x: clip;
-}
+html { overflow-x: clip; }
 
 body {
   margin: 0;
   overflow-x: clip;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-text);
-  font-size: var(--step-1);
-  line-height: 1.45;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { caret-color: var(--color-accent); scrollbar-color: var(--color-rule) var(--color-paper); }
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }

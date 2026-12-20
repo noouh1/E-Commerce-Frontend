@@ -5,12 +5,9 @@ import { money } from '../lib/format';
 import { useAuth } from '../lib/auth';
 import { ApiSetup } from '../components/ApiSetup';
 import { Glyph } from '../components/ProductArt';
+import { StatementLine } from '../components/StatementLine';
 
 type Status = 'loading' | 'ready' | 'error';
-
-function pad(index: number): string {
-  return String(index + 1).padStart(2, '0');
-}
 
 export function Home() {
   const { session } = useAuth();
@@ -32,7 +29,7 @@ export function Home() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setQuery(term.trim()), 300);
+    const timer = window.setTimeout(() => setQuery(term.trim()), 250);
     return () => window.clearTimeout(timer);
   }, [term]);
 
@@ -51,7 +48,7 @@ export function Home() {
       .catch((caught: unknown) => {
         if (cancelled) return;
         setStatus('error');
-        setError(caught instanceof Error ? caught.message : 'The API did not answer.');
+        setError(caught instanceof Error ? caught.message : 'The shop did not answer.');
       });
     return () => {
       cancelled = true;
@@ -64,34 +61,24 @@ export function Home() {
     return map;
   }, [categories]);
 
-
   return (
     <>
-      <section className="lot-section">
+      <section className="page">
         <div className="container">
-          <div className="strap">
-            <span>{status === 'ready' ? `${total} lots, in stock` : 'Reading the list'}</span>
-            <span>Prices in USD</span>
-            <span>{session ? 'Signed in, slip kept' : 'Orders by email'}</span>
-          </div>
-          <div className="lot-head">
-            <div>
-              <h1>
-                Desk objects, <em>priced plainly.</em>
-              </h1>
-            </div>
-            <div>
-              <p className="lead">
-                A short list of things that earn the space they take. What is in stock is on the list,
-                and what is not, is not.
+          <div className="head">
+            <h1>A case of good things.</h1>
+            <div className="head__side">
+              <p className="head__line">
+                Five lots for one desk, counted and priced. What is in stock is in the case; what is
+                not, is not.
               </p>
-              <div className="actions">
-                <a className="btn btn--secondary" href="#list">
-                  Read the list
-                </a>
-                <Link className="btn btn--ghost" to={session ? '/cart' : '/signin'}>
-                  {session ? 'Your order slip' : 'Sign in to order'}
+              <div className="head__actions">
+                <Link className="btn" to={session ? '/cart' : '/signin'}>
+                  {session ? 'Your case' : 'Sign in to buy'}
                 </Link>
+                <a className="link" href="#how">
+                  How it works
+                </a>
               </div>
             </div>
           </div>
@@ -100,13 +87,19 @@ export function Home() {
             <ApiSetup />
           ) : (
             <>
-              <div className="lot-tools">
-                <div className="lot-filters" role="group" aria-label="Filter by category">
-                  <button type="button" aria-pressed={categoryId === null} onClick={() => setCategoryId(null)}>
+              <div className="tools">
+                <div className="filters" role="group" aria-label="Filter by category">
+                  <button
+                    className="pill"
+                    type="button"
+                    aria-pressed={categoryId === null}
+                    onClick={() => setCategoryId(null)}
+                  >
                     Everything
                   </button>
                   {categories.map((category) => (
                     <button
+                      className="pill"
                       type="button"
                       key={category.id}
                       aria-pressed={categoryId === category.id}
@@ -116,7 +109,7 @@ export function Home() {
                     </button>
                   ))}
                 </div>
-                <div className="lot-search">
+                <div className="search">
                   <label htmlFor="product-search">Find</label>
                   <input
                     id="product-search"
@@ -129,12 +122,13 @@ export function Home() {
               </div>
 
               {status === 'error' ? (
-                <div className="notice notice--error" role="alert" style={{ marginBottom: 24 }}>
-                  <strong>The index did not load.</strong> {error}{' '}
+                <div className="notice notice--error" role="alert" style={{ marginBottom: 'var(--space-md)' }}>
+                  The case did not open. {error}{' '}
                   <button
-                    className="btn btn--ghost btn--small"
+                    className="link"
                     type="button"
                     onClick={() => setAttempt((n) => n + 1)}
+                    style={{ background: 'none', border: 0, cursor: 'pointer', font: 'inherit' }}
                   >
                     Try again
                   </button>
@@ -142,23 +136,23 @@ export function Home() {
               ) : null}
 
               {status === 'loading' ? (
-                <div className="lot-rows" aria-busy="true" aria-label="Loading products">
-                  {[0, 1, 2, 3].map((index) => (
-                    <div className="skeleton skeleton-row" key={index} aria-hidden="true" />
+                <div className="case" aria-busy="true" aria-label="Loading the case">
+                  {[0, 1, 2, 3, 4].map((index) => (
+                    <div className="tile tile--skeleton" key={index} aria-hidden="true" />
                   ))}
                 </div>
               ) : null}
 
               {status === 'ready' && products.length === 0 ? (
                 <div className="empty">
-                  <h3>Nothing in the index matches that</h3>
+                  <h2>Nothing in the case matches that</h2>
                   <p>
                     {query
-                      ? `No product in the API matches “${query}”. Try a shorter word.`
-                      : 'This category has no products in the API right now.'}
+                      ? `No lot matches “${query}”. Try a shorter word.`
+                      : 'This category is empty right now.'}
                   </p>
                   <button
-                    className="btn btn--secondary btn--small"
+                    className="pill"
                     type="button"
                     onClick={() => {
                       setTerm('');
@@ -166,38 +160,48 @@ export function Home() {
                       setCategoryId(null);
                     }}
                   >
-                    Clear filters
+                    Clear the filters
                   </button>
                 </div>
               ) : null}
 
               {status === 'ready' && products.length > 0 ? (
-                <div className="lot-grid" id="list">
-                  <div className="lot-rows">
-                    {products.map((product, index) => (
+                <div className="case">
+                  {products.map((product, index) => {
+                    const lead = index === 0;
+                    return (
                       <Link
-                        className="lot-row"
+                        className={lead ? 'tile tile--lead' : 'tile'}
                         key={product.id}
                         to={`/product/${product.id}`}
                       >
-                        <span className="lot-num">{pad(index)}</span>
-                        <Glyph name={product.name} label="" />
-                        <span>
-                          <span className="lot-name">{product.name}</span>
-                          <span className="lot-meta">
-                            {categoryNames.get(product.categoryId) ?? 'Uncategorised'} ·{' '}
-                            {product.stockQuantity > 0 ? `${product.stockQuantity} in stock` : 'out of stock'}
+                        <span className="tile__head">
+                          <span className="tile__name">{product.name}</span>
+                          <span className="tile__meta">
+                            {categoryNames.get(product.categoryId) ?? 'Uncategorised'}
+                            {product.stockQuantity > 0
+                              ? `, ${product.stockQuantity} in stock`
+                              : ', out of stock'}
+                          </span>
+                          {product.description ? (
+                            <span className="tile__desc">{product.description}</span>
+                          ) : null}
+                        </span>
+                        <span className="tile__foot">
+                          <span className="tile__price">{money(product.price)}</span>
+                          <span className="tile__mark">
+                            <Glyph name={product.name} label="" />
                           </span>
                         </span>
-                        <span className="lot-cat">
-                          {categoryNames.get(product.categoryId) ?? 'Uncategorised'}
-                          {product.stockQuantity > 0 ? `, ${product.stockQuantity} left` : ', out of stock'}
-                        </span>
-                        <span className="lot-price">{money(product.price)}</span>
                       </Link>
-                    ))}
+                    );
+                  })}
+                  <div className="tile tile--statement">
+                    <p>Everything in the case is counted, priced and ready to leave the shop.</p>
+                    <span className="tile__meta">
+                      {total} {total === 1 ? 'lot' : 'lots'} this week
+                    </span>
                   </div>
-
                 </div>
               ) : null}
             </>
@@ -205,40 +209,29 @@ export function Home() {
         </div>
       </section>
 
-
-
-      <section className="section section--last">
+      <section className="statement">
         <div className="container">
-          <div className="section-head">
-            <h2 className="display-2">How to order</h2>
-            <p className="note">Three steps, no account needed until you sign</p>
-          </div>
-          <div className="steps">
-            <div className="step">
-              <span className="step__number">01</span>
-              <div>
-                <h3>Read the list</h3>
-                <p>Every lot shows its price and how many are on the shelf.</p>
-              </div>
-            </div>
-            <div className="step">
-              <span className="step__number">02</span>
-              <div>
-                <h3>Put it on your slip</h3>
-                <p>Set the quantity, change your mind as often as you like, the total follows.</p>
-              </div>
-            </div>
-            <div className="step">
-              <span className="step__number">03</span>
-              <div>
-                <h3>Sign in to keep it</h3>
-                <p>Your slip is kept with your account, so it is still there when you come back.</p>
-              </div>
-            </div>
-          </div>
-          <p className="note" style={{ marginTop: 18 }}>
-            Vitrine is a demonstration shop: the list and the slip are real, and no payment is taken.
-          </p>
+          <StatementLine text="A shop for the desk, priced plainly and counted honestly." />
+        </div>
+      </section>
+
+      <section className="how" id="how">
+        <div className="container">
+          <h2>How it works</h2>
+          <ol className="steps">
+            <li>
+              <h3>Open the case</h3>
+              <p>Every lot shows its price and how many are on the shelf.</p>
+            </li>
+            <li>
+              <h3>Pack it</h3>
+              <p>Set the quantity and change your mind as often as you like; the total follows.</p>
+            </li>
+            <li>
+              <h3>Sign in to keep it</h3>
+              <p>Your case is kept with your account, so it is still there when you come back.</p>
+            </li>
+          </ol>
         </div>
       </section>
     </>
