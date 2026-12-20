@@ -9,6 +9,8 @@ import { StatementLine } from '../components/StatementLine';
 
 type Status = 'loading' | 'ready' | 'error';
 
+const LEAD_LOT = 'Cotton Throw';
+
 export function Home() {
   const { session } = useAuth();
   const [categories, setCategories] = useState<Category[]>([]);
@@ -60,6 +62,9 @@ export function Home() {
     for (const category of categories) map.set(category.id, category.name);
     return map;
   }, [categories]);
+
+  // The lead card is dark, so the lot that leads is the one whose photo sits well on it.
+  const leadId = (products.find((product) => product.name === LEAD_LOT) ?? products[0])?.id;
 
   return (
     <>
@@ -167,8 +172,8 @@ export function Home() {
 
               {status === 'ready' && products.length > 0 ? (
                 <div className="case">
-                  {products.map((product, index) => {
-                    const lead = index === 0;
+                  {products.map((product) => {
+                    const lead = product.id === leadId;
                     return (
                       <Link
                         className={lead ? 'tile tile--lead' : 'tile'}
