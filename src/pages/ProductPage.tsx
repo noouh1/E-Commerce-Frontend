@@ -122,11 +122,36 @@ export function ProductPage() {
         </div>
 
         <div>
+          <p className="note" style={{ marginBottom: 8 }}>
+            {categoryName || 'Uncategorised'} · lot {product.id.slice(0, 4).toUpperCase()}
+          </p>
           <h1 className="product-title">{product.name}</h1>
-          <p className="product-price">{money(product.price)}</p>
           <p className="product-desc">
             {product.description ?? 'No description in the API for this product.'}
           </p>
+
+          <div className="buy-box">
+            <p className="buy-box__price">{money(product.price)}</p>
+            <div className="buy-box__row">
+              <QuantityStepper
+                value={quantity}
+                max={Math.max(1, Math.min(product.stockQuantity, 20))}
+                onChange={setQuantity}
+                disabled={outOfStock}
+              />
+              <button
+                className="btn btn--primary"
+                type="button"
+                onClick={handleAdd}
+                disabled={outOfStock || adding}
+              >
+                {outOfStock ? 'Out of stock' : adding ? 'Adding' : session ? 'Add to cart' : 'Sign in to buy'}
+              </button>
+            </div>
+            <p className="buy-box__note">
+              {outOfStock ? 'No stock left in the API for this lot.' : `${product.stockQuantity} in stock, read from the API.`}
+            </p>
+          </div>
 
           <dl className="spec-rows">
             <div className="spec-row">
@@ -148,18 +173,6 @@ export function ProductPage() {
               <dd>Vitrine, on the E-Commerce API</dd>
             </div>
           </dl>
-
-          <div className="buy-row">
-            <QuantityStepper
-              value={quantity}
-              max={Math.max(1, Math.min(product.stockQuantity, 20))}
-              onChange={setQuantity}
-              disabled={outOfStock}
-            />
-            <button className="btn btn--primary" type="button" onClick={handleAdd} disabled={outOfStock || adding}>
-              {outOfStock ? 'Out of stock' : adding ? 'Adding' : session ? 'Add to cart' : 'Sign in to add'}
-            </button>
-          </div>
 
           {added ? (
             <div className="notice notice--teal" role="status">
@@ -188,20 +201,17 @@ export function ProductPage() {
           <div className="section-head">
             <h2 className="display-2">More in {categoryName || 'this category'}</h2>
           </div>
-          <div className="index">
+          <div className="lot-rows">
             {related.map((item, index) => (
-              <Link className="index__row" key={item.id} to={`/product/${item.id}`}>
-                <span className="index__num">{String(index + 1).padStart(2, '0')}</span>
-                <span className="index__thumb" aria-hidden="true">
-                  <Glyph name={item.name} label="" />
-                </span>
+              <Link className="lot-row" key={item.id} to={`/product/${item.id}`}>
+                <span className="lot-num">Lot {String(index + 1).padStart(2, '0')}</span>
                 <span>
-                  <span className="index__name">{item.name}</span>
-                  <span className="index__meta">
+                  <span className="lot-name">{item.name}</span>
+                  <span className="lot-meta">
                     {item.stockQuantity > 0 ? `${item.stockQuantity} in stock` : 'out of stock'}
                   </span>
                 </span>
-                <span className="index__price">{money(item.price)}</span>
+                <span className="lot-price">{money(item.price)}</span>
               </Link>
             ))}
           </div>

@@ -58,7 +58,7 @@ export function CartPage() {
       ) : null}
 
       {loading && !cart ? (
-        <div className="order-pad" aria-busy="true">
+        <div className="slip" aria-busy="true">
           <div className="skeleton skeleton-row" aria-hidden="true" />
           <div className="skeleton skeleton-row" aria-hidden="true" />
         </div>
@@ -76,14 +76,15 @@ export function CartPage() {
 
       {cart && cart.items.length > 0 ? (
         <div className="cart-layout">
-          <div className="order-pad">
-            {cart.items.map((item) => (
-              <div className="order-line" key={item.id}>
+          <div className="slip">
+            {cart.items.map((item, index) => (
+              <div className="slip__row" key={item.id}>
+                <span className="slip__num">{String(index + 1).padStart(2, '0')}</span>
                 <div>
-                  <Link className="order-line__name" to={`/product/${item.productId}`}>
+                  <Link className="slip__name" to={`/product/${item.productId}`}>
                     {item.productName}
                   </Link>
-                  <span className="order-line__unit">{money(item.unitPrice)} each</span>
+                  <span className="slip__unit">{money(item.unitPrice)} each</span>
                   <div className="order-line__controls">
                     <QuantityStepper
                       value={item.quantity}
@@ -102,7 +103,7 @@ export function CartPage() {
                     </button>
                   </div>
                 </div>
-                <span className="order-line__total">{money(item.totalPrice)}</span>
+                <span className="slip__total">{money(item.totalPrice)}</span>
               </div>
             ))}
           </div>
@@ -111,13 +112,13 @@ export function CartPage() {
             <div className="receipt">
               <div className="receipt__row">
                 <span>
-                  {itemCount} {itemCount === 1 ? 'item' : 'items'}
+                  {itemCount} {itemCount === 1 ? 'lot' : 'lots'}
                 </span>
                 <span>{money(cart.total)}</span>
               </div>
-              <div className="receipt__total">
-                <span>Total</span>
-                <span className="price">{money(cart.total)}</span>
+              <div className="slip-total">
+                <span className="slip-total__label">Total</span>
+                <span className="slip-total__value">{money(cart.total)}</span>
               </div>
               <p className="receipt__hint">
                 Prices and totals come back from the API on every change. The API has no orders

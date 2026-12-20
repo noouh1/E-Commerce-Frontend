@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { isConfigured, listCategories, listProducts, type Category, type Product } from '../lib/api';
-import { money, plural } from '../lib/format';
+import { money } from '../lib/format';
 import { useAuth } from '../lib/auth';
 import { ApiSetup } from '../components/ApiSetup';
 import { Glyph } from '../components/ProductArt';
@@ -18,7 +18,6 @@ export function Home() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
-  const [featured, setFeatured] = useState<Product | null>(null);
   const [preview, setPreview] = useState<Product | null>(null);
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [term, setTerm] = useState('');
@@ -32,9 +31,6 @@ export function Home() {
     listCategories()
       .then(setCategories)
       .catch(() => setCategories([]));
-    listProducts({ pageSize: 60 })
-      .then((page) => setFeatured(page.items[0] ?? null))
-      .catch(() => setFeatured(null));
   }, []);
 
   useEffect(() => {
@@ -71,98 +67,64 @@ export function Home() {
     return map;
   }, [categories]);
 
-  const activeName = categoryId ? categoryNames.get(categoryId) : undefined;
   const shown = preview ?? products[0] ?? null;
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <p className="hero-label">
-              <span>Catalogue</span>
-              <span aria-hidden="true">·</span>
-              <span>{status === 'ready' ? `${total} ${plural(total, 'item', 'items')}` : 'reading the API'}</span>
-            </p>
-            <h1 className="display-1">Objects worth keeping.</h1>
-            <p className="lede">
-              Everyday things for the desk, the shelf and the room. Prices, stock and carts are read
-              from the E-Commerce API, not from mock data.
-            </p>
-            <div className="actions">
-              <a className="btn btn--primary" href="#shop">
-                Browse the shelf
-              </a>
-              <Link className="btn btn--secondary" to={session ? '/cart' : '/signin'}>
-                {session ? 'Open your cart' : 'Sign in to shop'}
-              </Link>
-            </div>
-          </div>
-          {featured ? (
-            <Link className="plate" to={`/product/${featured.id}`}>
-              <div className="plate__art">
-                <Glyph name={featured.name} />
-              </div>
-              <div className="plate__foot">
-                <span className="plate__name">{featured.name}</span>
-                <span className="plate__price">{money(featured.price)}</span>
-              </div>
-            </Link>
-          ) : (
-            <div className="skeleton" style={{ aspectRatio: '5 / 4' }} aria-hidden="true" />
-          )}
-        </div>
-      </section>
-
-      <section className="section" id="shop">
+      <section className="lot-section">
         <div className="container">
-          <div className="section-head">
-            <h2 className="display-2">The shelf</h2>
-            <p className="note">
-              {status === 'ready'
-                ? `${total} ${plural(total, 'product', 'products')}${activeName ? ` in ${activeName}` : ''}${
-                    query ? ` matching “${query}”` : ''
-                  }`
-                : ''}
-            </p>
+          <div className="lot-head">
+            <div>
+              <h1>{status === 'ready' ? `${total} lots, in stock now.` : 'Objects worth keeping.'}</h1>
+            </div>
+            <div>
+              <p className="lead">
+                Desk objects listed from the E-Commerce API. Prices, stock and carts are read from the
+                server, never from mock data.
+              </p>
+              <div className="actions">
+                <Link className="btn btn--primary" to={session ? '/cart' : '/signin'}>
+                  {session ? 'Open your cart' : 'Sign in to buy'}
+                </Link>
+              </div>
+            </div>
           </div>
 
           {!isConfigured ? (
             <ApiSetup />
           ) : (
             <>
-              <div className="menu-tabs" role="group" aria-label="Filter by category">
-                <button type="button" aria-pressed={categoryId === null} onClick={() => setCategoryId(null)}>
-                  Everything
-                </button>
-                {categories.map((category) => (
-                  <button
-                    type="button"
-                    key={category.id}
-                    aria-pressed={categoryId === category.id}
-                    onClick={() => setCategoryId(category.id)}
-                  >
-                    {category.name}
+              <div className="lot-tools">
+                <div className="lot-filters" role="group" aria-label="Filter by category">
+                  <button type="button" aria-pressed={categoryId === null} onClick={() => setCategoryId(null)}>
+                    Everything
                   </button>
-                ))}
-              </div>
-
-              <div className="search">
-                <label htmlFor="product-search" className="note">
-                  Search
-                </label>
-                <input
-                  id="product-search"
-                  type="search"
-                  value={term}
-                  placeholder="keyboard, lamp, code"
-                  onChange={(event) => setTerm(event.target.value)}
-                />
+                  {categories.map((category) => (
+                    <button
+                      type="button"
+                      key={category.id}
+                      aria-pressed={categoryId === category.id}
+                      onClick={() => setCategoryId(category.id)}
+                    >
+                      {category.name}
+                    </button>
+                  ))}
+                </div>
+                <div className="lot-search">
+                  <label htmlFor="product-search">Find</label>
+                  <input
+                    id="product-search"
+                    type="search"
+                    value={term}
+                    placeholder="keyboard, lamp, code"
+                    onChange={(event) => setTerm(event.target.value)}
+                  />
+                </div>
               </div>
 
               {status === 'error' ? (
-                <div className="notice notice--error" role="alert">
-                  <strong>The shelf did not load.</strong> {error}{' '}
+                <div className="notice notice--error" role="alert" style={{ marginBottom: 24 }}>
+                  <strong>The index did not load.</strong> {error}{' '}
                   <button
                     className="btn btn--ghost btn--small"
                     type="button"
@@ -174,7 +136,7 @@ export function Home() {
               ) : null}
 
               {status === 'loading' ? (
-                <div className="index" aria-busy="true" aria-label="Loading products">
+                <div className="lot-rows" aria-busy="true" aria-label="Loading products">
                   {[0, 1, 2, 3].map((index) => (
                     <div className="skeleton skeleton-row" key={index} aria-hidden="true" />
                   ))}
@@ -183,7 +145,7 @@ export function Home() {
 
               {status === 'ready' && products.length === 0 ? (
                 <div className="empty">
-                  <h3>Nothing matches that yet</h3>
+                  <h3>Nothing in the index matches that</h3>
                   <p>
                     {query
                       ? `No product in the API matches “${query}”. Try a shorter word.`
@@ -204,47 +166,43 @@ export function Home() {
               ) : null}
 
               {status === 'ready' && products.length > 0 ? (
-                <div className="index-layout">
-                  <div className="index">
+                <div className="lot-grid">
+                  <div className="lot-rows">
                     {products.map((product, index) => (
                       <Link
-                        className="index__row"
+                        className="lot-row"
                         key={product.id}
                         to={`/product/${product.id}`}
                         onMouseEnter={() => setPreview(product)}
                         onFocus={() => setPreview(product)}
                       >
-                        <span className="index__num">{pad(index)}</span>
-                        <span className="index__thumb" aria-hidden="true">
-                          <Glyph name={product.name} label="" />
-                        </span>
+                        <span className="lot-num">Lot {pad(index)}</span>
                         <span>
-                          <span className="index__name">{product.name}</span>
-                          <span className="index__meta">
+                          <span className="lot-name">{product.name}</span>
+                          <span className="lot-meta">
                             {categoryNames.get(product.categoryId) ?? 'Uncategorised'} ·{' '}
                             {product.stockQuantity > 0 ? `${product.stockQuantity} in stock` : 'out of stock'}
                           </span>
                         </span>
-                        <span className="index__price">{money(product.price)}</span>
+                        <span className="lot-price">{money(product.price)}</span>
                       </Link>
                     ))}
                   </div>
 
                   {shown ? (
-                    <div className="index-preview">
-                      <Link className="plate" to={`/product/${shown.id}`}>
-                        <div className="plate__art">
-                          <Glyph name={shown.name} />
-                        </div>
-                        <div className="plate__foot">
-                          <span className="plate__name">{shown.name}</span>
-                          <span className="plate__price">{money(shown.price)}</span>
-                        </div>
-                      </Link>
-                      <p className="note" style={{ marginTop: 12 }}>
+                    <aside className="lot-plate">
+                      <div className="lot-plate__frame">
+                        <Glyph name={shown.name} />
+                        <span className="lot-plate__caption">Illustration</span>
+                      </div>
+                      <div className="lot-plate__meta">
+                        <span className="lot-plate__name">{shown.name}</span>
+                        <span className="lot-price">{money(shown.price)}</span>
+                      </div>
+                      <p className="lot-plate__note">
                         {shown.description ?? 'No description in the API for this product.'}
                       </p>
-                    </div>
+                    </aside>
                   ) : null}
                 </div>
               ) : null}

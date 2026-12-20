@@ -124,3 +124,16 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Catalogue scale, from the layout reference: a 1440 cap with 64px gutters,
+   twelve columns 32px apart, and the type steps the reference names. */
+:root {
+  --container: 1440px;
+  --gutter: 64px;
+  --column-gap: 32px;
+  --text-display: clamp(44px, 6.6vw, 84px);
+  --text-section: clamp(28px, 3.6vw, 52px);
+  --text-title: 25px;
+  --text-lead: 21px;
+  --section-gap: 144px;
+}
