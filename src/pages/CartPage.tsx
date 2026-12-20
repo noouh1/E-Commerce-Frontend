@@ -44,7 +44,7 @@ export function CartPage() {
         <h1 className="display-2">Your cart</h1>
         <p className="note">
           {session.name ? `${session.name} · ` : ''}
-          {cart ? `cart ${cart.id.slice(0, 8)}` : 'loading'}
+          {cart ? `${cart.items.length} ${cart.items.length === 1 ? 'lot' : 'lots'} held` : 'loading'}
         </p>
       </div>
 

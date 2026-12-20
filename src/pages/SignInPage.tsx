@@ -131,7 +131,7 @@ export function SignInPage() {
 
         <p className="summary__hint">
           The API returns a JWT on success. This site keeps it in this browser and sends it as a
-          Bearer header on cart calls. <Link className="link" to="/">Back to the shelf</Link>
+          <Link className="link" to="/">Back to the list</Link>
         </p>
       </div>
     </section>

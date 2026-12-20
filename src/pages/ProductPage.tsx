@@ -98,7 +98,7 @@ export function ProductPage() {
     return (
       <section className="container product-page">
         <Link className="back-link" to="/">
-          &larr; Back to the shelf
+          &larr; Back to the list
         </Link>
         <div className="notice notice--error" role="alert">
           <strong>This product did not load.</strong> {error}
@@ -112,7 +112,7 @@ export function ProductPage() {
   return (
     <section className="container product-page">
       <Link className="back-link" to="/">
-        &larr; Back to the shelf
+        &larr; Back to the list
       </Link>
 
       <div className="spec-sheet">
@@ -149,7 +149,7 @@ export function ProductPage() {
               </button>
             </div>
             <p className="buy-box__note">
-              {outOfStock ? 'No stock left in the API for this lot.' : `${product.stockQuantity} in stock, read from the API.`}
+              {outOfStock ? 'This lot is out of stock.' : 'In stock, ships from Cairo.'}
             </p>
           </div>
 
@@ -165,7 +165,7 @@ export function ProductPage() {
                   outOfStock ? 'stock stock--out' : product.stockQuantity < 10 ? 'stock stock--low' : 'stock'
                 }
               >
-                {outOfStock ? 'Out of stock' : `${product.stockQuantity} in stock`}
+                {outOfStock ? 'Out of stock' : `${product.stockQuantity}`}
               </dd>
             </div>
             <div className="spec-row">

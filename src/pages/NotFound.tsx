@@ -7,7 +7,7 @@ export function NotFound() {
         <h3>That page is not on the shelf</h3>
         <p>The address does not match a product or a page in this storefront.</p>
         <Link className="btn btn--primary" to="/">
-          Back to the shelf
+          Back to the list
         </Link>
       </div>
     </section>
