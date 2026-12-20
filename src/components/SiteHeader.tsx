@@ -13,7 +13,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="wordmark" to="/">
-          Vitrine <span>storefront</span>
+          Vitrine <span>price list, winter 2026</span>
         </Link>
         <nav className="nav" aria-label="Main">
           <Link className="nav__shop" to="/" aria-current={location.pathname === '/' ? 'page' : undefined}>

@@ -5,7 +5,6 @@ import { money } from '../lib/format';
 import { useAuth } from '../lib/auth';
 import { ApiSetup } from '../components/ApiSetup';
 import { Glyph } from '../components/ProductArt';
-import { TaglineReveal } from '../components/TaglineReveal';
 
 type Status = 'loading' | 'ready' | 'error';
 
@@ -18,7 +17,6 @@ export function Home() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
-  const [preview, setPreview] = useState<Product | null>(null);
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [term, setTerm] = useState('');
   const [query, setQuery] = useState('');
@@ -47,7 +45,6 @@ export function Home() {
         if (cancelled) return;
         setProducts(page.items);
         setTotal(page.totalRecords);
-        setPreview(page.items[1] ?? page.items[0] ?? null);
         setStatus('ready');
         setError('');
       })
@@ -67,21 +64,35 @@ export function Home() {
     return map;
   }, [categories]);
 
-  const shown = preview ?? products[0] ?? null;
 
   return (
     <>
       <section className="lot-section">
         <div className="container">
+          <div className="strap">
+            <span>{status === 'ready' ? `${total} lots, in stock` : 'Reading the list'}</span>
+            <span>Prices in USD</span>
+            <span>{session ? 'Signed in, slip kept' : 'Orders by email'}</span>
+          </div>
           <div className="lot-head">
             <div>
-              <h1>{status === 'ready' ? `${total} lots, in stock now.` : 'Objects worth keeping.'}</h1>
+              <h1>
+                Desk objects, <em>priced plainly.</em>
+              </h1>
             </div>
             <div>
               <p className="lead">
-                A small shop for the desk: things that earn their place and stay longer than the
-                season that sold them.
+                A short list of things that earn the space they take. What is in stock is on the list,
+                and what is not, is not.
               </p>
+              <div className="actions">
+                <a className="btn btn--secondary" href="#list">
+                  Read the list
+                </a>
+                <Link className="btn btn--ghost" to={session ? '/cart' : '/signin'}>
+                  {session ? 'Your order slip' : 'Sign in to order'}
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -161,17 +172,16 @@ export function Home() {
               ) : null}
 
               {status === 'ready' && products.length > 0 ? (
-                <div className="lot-grid">
+                <div className="lot-grid" id="list">
                   <div className="lot-rows">
                     {products.map((product, index) => (
                       <Link
                         className="lot-row"
                         key={product.id}
                         to={`/product/${product.id}`}
-                        onMouseEnter={() => setPreview(product)}
-                        onFocus={() => setPreview(product)}
                       >
-                        <span className="lot-num">Lot {pad(index)}</span>
+                        <span className="lot-num">{pad(index)}</span>
+                        <Glyph name={product.name} label="" />
                         <span>
                           <span className="lot-name">{product.name}</span>
                           <span className="lot-meta">
@@ -179,33 +189,15 @@ export function Home() {
                             {product.stockQuantity > 0 ? `${product.stockQuantity} in stock` : 'out of stock'}
                           </span>
                         </span>
+                        <span className="lot-cat">
+                          {categoryNames.get(product.categoryId) ?? 'Uncategorised'}
+                          {product.stockQuantity > 0 ? `, ${product.stockQuantity} left` : ', out of stock'}
+                        </span>
                         <span className="lot-price">{money(product.price)}</span>
                       </Link>
                     ))}
                   </div>
 
-                  {shown ? (
-                    <aside className="lot-plate">
-                      <div className="lot-plate__frame">
-                        <Glyph name={shown.name} />
-                        <span className="lot-plate__caption">Illustration</span>
-                      </div>
-                      <div className="lot-plate__meta">
-                        <span className="lot-plate__name">{shown.name}</span>
-                        <span className="lot-price">{money(shown.price)}</span>
-                      </div>
-                      <p className="lot-plate__note">
-                        {shown.description ?? 'Ask at the counter for the full description.'}
-                      </p>
-                      <Link
-                        className="btn btn--primary btn--block"
-                        to={session ? '/cart' : '/signin'}
-                        style={{ marginTop: 4 }}
-                      >
-                        {session ? 'Open your slip' : 'Sign in to buy'}
-                      </Link>
-                    </aside>
-                  ) : null}
                 </div>
               ) : null}
             </>
@@ -213,30 +205,27 @@ export function Home() {
         </div>
       </section>
 
-      <section className="tagline">
-        <div className="container">
-          <TaglineReveal text="Chosen for the desk, not for the season. When a lot sells out, it leaves the shelf." />
-        </div>
-      </section>
+
 
       <section className="section section--last">
         <div className="container">
           <div className="section-head">
-            <h2 className="display-2">How to buy</h2>
+            <h2 className="display-2">How to order</h2>
+            <p className="note">Three steps, no account needed until you sign</p>
           </div>
           <div className="steps">
             <div className="step">
               <span className="step__number">01</span>
               <div>
-                <h3>Choose a lot</h3>
-                <p>Every piece is listed with its price and how many are on the shelf.</p>
+                <h3>Read the list</h3>
+                <p>Every lot shows its price and how many are on the shelf.</p>
               </div>
             </div>
             <div className="step">
               <span className="step__number">02</span>
               <div>
-                <h3>Put it in your slip</h3>
-                <p>Set the quantity, change your mind as often as you like, and the total follows.</p>
+                <h3>Put it on your slip</h3>
+                <p>Set the quantity, change your mind as often as you like, the total follows.</p>
               </div>
             </div>
             <div className="step">
@@ -247,8 +236,8 @@ export function Home() {
               </div>
             </div>
           </div>
-          <p className="note" style={{ marginTop: 24, maxWidth: '58ch' }}>
-            Vitrine is a demonstration shop: the shelf and the slip are real, and no payment is taken.
+          <p className="note" style={{ marginTop: 18 }}>
+            Vitrine is a demonstration shop: the list and the slip are real, and no payment is taken.
           </p>
         </div>
       </section>

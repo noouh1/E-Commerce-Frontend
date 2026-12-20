@@ -170,7 +170,7 @@ export function ProductPage() {
             </div>
             <div className="spec-row">
               <dt>Sold by</dt>
-              <dd>Vitrine, on the E-Commerce API</dd>
+              <dd>Vitrine, by email</dd>
             </div>
           </dl>
 
@@ -190,8 +190,8 @@ export function ProductPage() {
           ) : null}
 
           <p className="note" style={{ marginTop: 20, maxWidth: '44ch' }}>
-            The API has no product photos, so this is a drawn illustration. There is no checkout: the
-            cart is the end of the flow.
+            Drawn for this list, since the shop has no photographs of the lots yet. Orders are taken by
+            email, and nothing is charged here.
           </p>
         </div>
       </div>
