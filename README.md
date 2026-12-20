@@ -4,6 +4,23 @@ A React storefront for [noouh1/E-Commerce](https://github.com/noouh1/E-Commerce)
 with products, categories, carts and JWT authentication. Every product, price, cart line and total on
 this site comes from the API. There is no mock data in the repository.
 
+## Live
+
+https://e-commerce-frontend-abdelrahman-ehabs-projects.vercel.app
+
+That deployment shows a setup page, not the shelf: the API has no public host yet, so the build has no
+`VITE_API_URL`. Set that variable in Vercel, redeploy, and the storefront reads the API's real products.
+
+## Screenshots
+
+Taken against the API running locally, signed in as a real account, with a real cart.
+
+| Desktop | Phone |
+| --- | --- |
+| ![Product list at desktop width](docs/screenshots/products-desktop.png) | ![Product list at phone width](docs/screenshots/products-phone.png) |
+| ![Product page at desktop width](docs/screenshots/product-desktop.png) | ![Product page at phone width](docs/screenshots/product-phone.png) |
+| ![Cart at desktop width](docs/screenshots/cart-desktop.png) | ![Cart at phone width](docs/screenshots/cart-phone.png) |
+
 ## What it does
 
 - Browse products, filter by category, search by name.
