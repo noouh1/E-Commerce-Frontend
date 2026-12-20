@@ -17,8 +17,8 @@ Product photos come from Pexels, whose licence allows free commercial use withou
 | laptop-stand.jpg | Pexels, https://www.pexels.com/photo/02/ |
 | linen-cushion.jpg | Pexels, https://www.pexels.com/photo/18266464/ |
 | mechanical-keyboard.jpg | Pexels, https://www.pexels.com/photo/20510031/ |
-| monitor-riser.jpg | Pexels, https://www.pexels.com/photo/5490294/ |
 | notebook.jpg | Pexels, https://www.pexels.com/photo/19810866/ |
+| pen-pot.jpg | Pexels, https://www.pexels.com/photo/5706232/ |
 | portable-ssd.jpg | Pexels, https://www.pexels.com/photo/20076002/ |
 | power-bank.jpg | Pexels, https://www.pexels.com/photo/4072683/ |
 | scented-candle.jpg | Pexels, https://www.pexels.com/photo/6255810/ |
