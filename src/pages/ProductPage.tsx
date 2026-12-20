@@ -122,6 +122,9 @@ export function ProductPage() {
       <div className="offer">
         <div className="plate">
           <span className="tile__meta">Lot {product.id.slice(0, 4).toUpperCase()}</span>
+          {product.imageUrl ? (
+            <img className="plate__photo" src={product.imageUrl} alt={product.name} />
+          ) : null}
           <h1 className="plate__name">{product.name}</h1>
           <span className="plate__mark">
             <Glyph name={product.name} />

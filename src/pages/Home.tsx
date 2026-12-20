@@ -175,6 +175,11 @@ export function Home() {
                         key={product.id}
                         to={`/product/${product.id}`}
                       >
+                        {product.imageUrl ? (
+                          <span className="tile__media">
+                            <img src={product.imageUrl} alt="" loading="lazy" decoding="async" />
+                          </span>
+                        ) : null}
                         <span className="tile__head">
                           <span className="tile__name">{product.name}</span>
                           <span className="tile__meta">
